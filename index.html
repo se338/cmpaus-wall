@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>校园墙 - 连接校园生活的桥梁</title>
-    <link href="styles/index-style.css",rel="stylesheet">
-    <style>
-       
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="styles/index-style.css">
 </head>
 <body>
@@ -15,7 +12,10 @@
         <div class="container header-content">
             <a href="index.html" class="logo">校园墙</a>
             <nav>
-                <ul>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul id="nav-menu">
                     <li><a href="index.html">首页</a></li>
                     <li><a href="task.html">任务大厅</a></li>
                     <li><a href="social.html">社交大厅</a></li>
@@ -23,11 +23,16 @@
                     <li><a href="secondhand.html">二手交易</a></li>
                     <li><a href="lost.html">失物招领</a></li>
                     <li><a href="fun.html">趣味功能</a></li>
+                    
                 </ul>
+                <div class="auth-buttons">
+                    <a href="login.html" class="auth-btn login-btn">登录</a>
+                    <a href="register.html" class="auth-btn register-btn">注册</a>
+                </div>
             </nav>
         </div>
     </header>
-    
+
     <section class="hero">
         <div class="container">
             <h1>欢迎来到校园墙</h1>
@@ -35,7 +40,7 @@
             <a href="#features" class="btn">探索功能</a>
         </div>
     </section>
-    
+
     <section class="features" id="features">
         <div class="container">
             <h2>核心功能</h2>
@@ -79,11 +84,26 @@
             </div>
         </div>
     </section>
-    
+
     <footer>
         <div class="container">
             <p>&copy; 2026 校园墙 - 连接校园生活的桥梁</p>
         </div>
     </footer>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('nav-menu');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            if (!navMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
 </body>
 </html>
